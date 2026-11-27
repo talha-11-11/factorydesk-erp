@@ -1,0 +1,18 @@
+{
+  "name": "factorydesk-erp",
+  "version": "1.0.0",
+  "description": "FactoryDesk ERP – manufacturing ERP with industry presets (production, QC/hold stage, inventory, sales, customer care, accounts, HR & payroll). Built by PokitBio.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
