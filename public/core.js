@@ -181,17 +181,176 @@ const PRESETS = {
   },
 };
 
+
+/* ---------- more industries (material tuple: id, name, unit, rate, supplier) ---------- */
+const CUST_FMCG = [['Al-Rehman Distributors', 'Distributor'], ['City Cash & Carry', 'Wholesaler'], ['Faisal General Store Chain', 'Retail chain'], ['Jhang Bazaar Wholesale', 'Wholesaler'], ['Sargodha Distribution Co.', 'Distributor'], ['Hotels & Canteens Contract', 'Corporate'], ['Ghulam Rasool Kiryana', 'Retail'], ['Walk-in Customer', 'Retail'], ['Metro Mart Superstores', 'Retail chain']];
+const CUST_BUILD = [['Al-Noor Builders', 'Builder'], ['Khan Construction Co.', 'Contractor'], ['Madina Town Housing Society', 'Housing society'], ['Haji Rafiq Contractor', 'Contractor'], ['Sohail & Sons Developers', 'Builder'], ['Tehsil Municipal Admin (TMA)', 'Government'], ['Ghulam Rasool (Chak 208)', 'Retail'], ['Walk-in Customer', 'Retail'], ['Green Valley Farmhouses', 'Builder']];
+const SUPP_BUILD = [['S01', 'Ali Traders – Cement Dealer', 'Cement'], ['S02', 'Chenab Sand Supply', 'Sand'], ['S03', 'Sargodha Crush Plant', 'Crush, stone dust'], ['S04', 'Lahore Chemicals & Fly Ash', 'Admixtures, fly ash']];
+const MORE_PRESETS = {
+  blocks: {
+    label: 'Concrete blocks & bricks', company: 'Punjab Block Industries', holdLabel: 'Curing', rejectLabel: 'Broken',
+    materials: [['CEM', 'Cement (OPC)', 'bag', 1450, 'S01'], ['SND', 'Sand', 'cft', 62, 'S02'], ['CRS', 'Crush / Bajri', 'cft', 112, 'S03'], ['DST', 'Stone Dust', 'cft', 48, 'S03'], ['FLY', 'Fly Ash', 'kg', 12, 'S04'], ['PLS', 'Admixture', 'ltr', 450, 'S04']],
+    products: [
+      ['P1', 'Hollow Block 6"', 'pcs', 'pcs', 1, 4000, 0.3, 7, [2500, 4000], [300, 2000]],
+      ['P2', 'Hollow Block 8"', 'pcs', 'pcs', 1, 4500, 0.3, 7, [2000, 3500], [300, 1500]],
+      ['P3', 'Solid Block 4"', 'pcs', 'pcs', 1, 3500, 0.3, 7, [3000, 4500], [300, 2000]],
+      ['P4', 'Fly-ash Brick', '1000 bricks', 'bricks', 1000, 1500, 0.3, 7, [8000, 12000], [5, 30]],
+    ],
+    recipes: { P1: { CEM: 38, SND: 110, CRS: 160, DST: 40, PLS: 3 }, P2: { CEM: 50, SND: 140, CRS: 210, DST: 55, PLS: 4 }, P3: { CEM: 30, SND: 90, CRS: 120, DST: 30, PLS: 2 }, P4: { CEM: 12, SND: 20, DST: 30, FLY: 1200, PLS: 1 } },
+    machines: [['Block Machine BM-1 (auto)', 'Block machine', 4000], ['Block Machine BM-2', 'Block machine', 3500], ['Brick Press BP-1', 'Brick press', 12000], ['Pan Mixer PM-1', 'Mixer', 0]],
+    suppliers: SUPP_BUILD, customers: CUST_BUILD, sites: ['Phase 2 houses', 'Boundary wall project', 'Plaza construction', 'School building', 'Farmhouse'],
+    tickets: [['Damaged on delivery', 'About 120 blocks broken while unloading.'], ['Quality issue', 'Blocks breaking easily – contractor doubts strength.'], ['Late delivery', 'Trolley reached a day late; masons idle.'], ['Quantity short', 'Site count is 200 blocks short.']],
+  },
+  beverages: {
+    label: 'Mineral water & beverages', company: 'Aab-e-Pak Mineral Water', holdLabel: 'QC lab test', rejectLabel: 'Rejected',
+    materials: [['PRA', 'PET Preform 500 ml', 'pcs', 9, 'S01'], ['PRB', 'PET Preform 1.5 L', 'pcs', 17, 'S01'], ['CAP', 'Bottle Caps', 'pcs', 1.6, 'S01'], ['LBL', 'Sleeve Labels', 'pcs', 0.9, 'S02'], ['SHR', 'Shrink Film', 'kg', 520, 'S02'], ['CHM', 'Water Treatment Chemicals', 'kg', 650, 'S03'], ['MIN', 'Mineral Salts', 'kg', 900, 'S03'], ['B19', '19 L Bottle (new)', 'pcs', 420, 'S04'], ['SEA', '19 L Caps & Seals', 'pcs', 9, 'S04']],
+    products: [
+      ['P1', 'Mineral Water 500 ml', 'carton', 'bottles', 24, 120, 0.35, 1, [12000, 20000], [50, 400]],
+      ['P2', 'Mineral Water 1.5 L', 'carton', 'bottles', 6, 200, 0.35, 1, [6000, 10000], [50, 400]],
+      ['P3', '19 L Bottle Refill', 'bottle', 'bottles', 1, 2500, 1.6, 1, [500, 900], [20, 200]],
+    ],
+    recipes: { P1: { PRA: 1000, CAP: 1000, LBL: 1000, SHR: 2.2, CHM: 0.3, MIN: 0.15 }, P2: { PRB: 1000, CAP: 1000, LBL: 1000, SHR: 4, CHM: 0.9, MIN: 0.45 }, P3: { SEA: 1000, CHM: 5, MIN: 2, B19: 20 } },
+    machines: [['Blow Moulding BM-1', 'Blow moulding', 20000], ['Filling & Capping Line FL-1', 'Filling line', 20000], ['19 L Wash-Fill Line', 'Filling line', 900], ['RO Plant 5000 LPH', 'Water treatment', 0]],
+    maint: ['RO membranes cleaned (CIP)', 'Blow moulder heater lamp replaced', 'UV lamp replaced', 'Capping head adjustment', 'Changeover to 1.5 L moulds'],
+    suppliers: [['S01', 'PET Preforms & Caps Co.', 'Preforms, caps'], ['S02', 'Label & Shrink Packaging', 'Labels, shrink film'], ['S03', 'Water Treatment Chemicals', 'Chemicals, mineral salts'], ['S04', 'Bottle Supply House', '19 L bottles, seals']], customers: CUST_FMCG,
+    tickets: [['Damaged on delivery', 'Several cartons crushed, bottles leaking.'], ['Quality issue', 'Customer reports taste/odour in one lot.'], ['Late delivery', 'Delivery came a day late; shop ran out.'], ['Quantity short', '10 cartons short against invoice.']],
+  },
+  edibleoil: {
+    label: 'Edible oil & ghee', company: 'Sunrise Edible Oils', holdLabel: 'Lab testing', rejectLabel: 'Rejected',
+    materials: [['CRD', 'Crude Soybean / Canola Oil', 'kg', 420, 'S01'], ['PLM', 'Palm Olein', 'kg', 380, 'S01'], ['MST', 'Crude Mustard (Sarson) Oil', 'kg', 520, 'S01'], ['BLE', 'Bleaching Earth', 'kg', 95, 'S02'], ['CHM', 'Refining Chemicals', 'kg', 260, 'S02'], ['VIT', 'Vitamins & Antioxidant', 'kg', 3500, 'S02'], ['PCH', 'Printed Pouches 1 L', 'pcs', 14, 'S03'], ['BTL', 'PET Bottles 1 L', 'pcs', 32, 'S03'], ['BT3', 'PET Bottles 3 L', 'pcs', 58, 'S03'], ['TIN', 'Tins 5 kg', 'pcs', 210, 'S03'], ['CTN', 'Cartons', 'pcs', 48, 'S04']],
+    products: [
+      ['P1', 'Cooking Oil 1 L Pouch', 'carton', 'packs', 12, 400, 0.12, 1, [2000, 3500], [50, 300]],
+      ['P2', 'Cooking Oil 3 L Bottle', 'carton', 'bottles', 4, 900, 0.12, 1, [800, 1400], [40, 200]],
+      ['P3', 'Banaspati Ghee 5 kg Tin', 'tin', 'tins', 1, 1500, 0.1, 1, [300, 500], [30, 200]],
+      ['P4', 'Sarson Oil 1 L Bottle', 'carton', 'bottles', 12, 500, 0.15, 1, [800, 1400], [20, 120]],
+    ],
+    recipes: { P1: { CRD: 930, BLE: 12, CHM: 5, VIT: 0.1, PCH: 1000, CTN: 83.3 }, P2: { CRD: 2790, BLE: 36, CHM: 15, VIT: 0.3, BT3: 1000, CTN: 250 }, P3: { PLM: 5000, BLE: 60, CHM: 25, VIT: 0.5, TIN: 1000 }, P4: { MST: 920, BLE: 5, BTL: 1000, CTN: 83.3 } },
+    machines: [['Pouch Filling Machine PF-1', 'Filling', 12000], ['Bottle Filling Line BF-1', 'Filling', 6000], ['Tin Filling & Sealing', 'Filling', 2000], ['Refinery & Deodoriser', 'Refinery', 0]],
+    maint: ['Deodoriser vacuum pump service', 'Pouch sealing jaw replaced', 'Filter press cloth changed', 'Boiler descaling', 'Changeover to sarson oil line'],
+    suppliers: [['S01', 'Karachi Oil Importers', 'Crude oils, palm olein'], ['S02', 'Refinery Chemicals Co.', 'Bleaching earth, chemicals, vitamins'], ['S03', 'PackPro Bottles & Tins', 'Pouches, bottles, tins'], ['S04', 'Corrugated Box Supply', 'Cartons']], customers: CUST_FMCG,
+    tickets: [['Damaged on delivery', 'Pouches leaking in 6 cartons.'], ['Quality issue', 'Oil looks cloudy in winter – customer worried.'], ['Late delivery', 'Distributor order a day late.'], ['Quantity short', '4 cartons short against invoice.']],
+  },
+  flourmill: {
+    label: 'Flour mill (atta, maida, suji)', company: 'Lyallpur Flour Mills', holdLabel: 'Lab check', rejectLabel: 'Rejected',
+    materials: [['WHT', 'Wheat', 'kg', 95, 'S01'], ['B10', 'Atta Bags 10 kg', 'pcs', 28, 'S02'], ['B20', 'Atta Bags 20 kg', 'pcs', 38, 'S02'], ['B50', 'Bags 50 kg', 'pcs', 55, 'S02'], ['THR', 'Bag Stitching Thread', 'kg', 800, 'S03'], ['FUM', 'Fumigation Chemicals', 'kg', 2200, 'S04']],
+    products: [
+      ['P1', 'Fine Atta 10 kg', 'bag', 'bags', 1, 2000, 0.13, 0, [500, 900], [50, 400]],
+      ['P2', 'Fine Atta 20 kg', 'bag', 'bags', 1, 3000, 0.13, 0, [250, 450], [30, 250]],
+      ['P3', 'Maida 50 kg', 'bag', 'bags', 1, 5000, 0.14, 0, [80, 150], [10, 80]],
+      ['P4', 'Suji 50 kg', 'bag', 'bags', 1, 5000, 0.15, 0, [30, 70], [5, 40]],
+    ],
+    recipes: { P1: { WHT: 12700, B10: 1000, THR: 0.6, FUM: 0.05 }, P2: { WHT: 25400, B20: 1000, THR: 0.8, FUM: 0.1 }, P3: { WHT: 66000, B50: 1000, THR: 1, FUM: 0.2 }, P4: { WHT: 70000, B50: 1000, THR: 1, FUM: 0.2 } },
+    machines: [['Roller Mill Line 1', 'Milling line', 2500], ['Roller Mill Line 2', 'Milling line', 2000], ['Packing Station', 'Packing', 3000], ['Wheat Cleaning Section', 'Cleaning', 0]],
+    maint: ['Roller fluting & grinding', 'Plansifter sieves replaced', 'Bucket elevator belt replaced', 'Motor bearing greasing', 'Changeover to maida extraction'],
+    suppliers: [['S01', 'Grain Market Commission Agents', 'Wheat'], ['S02', 'PP Woven Bag Factory', 'Bags'], ['S03', 'Thread & Packing Supplies', 'Stitching thread'], ['S04', 'Agro Chemicals', 'Fumigation']], customers: CUST_FMCG,
+    tickets: [['Damaged on delivery', '8 bags torn during loading.'], ['Quality issue', 'Bakery says maida gluten weak in last lot.'], ['Late delivery', 'Atta order reached late; shop ran out.'], ['Quantity short', '5 bags short against invoice.']],
+  },
+  textile: {
+    label: 'Textile weaving (greige cloth)', company: 'Chenab Weaving Mills', holdLabel: 'Inspection & folding', rejectLabel: 'B-grade',
+    materials: [['CY', 'Cotton Yarn 20s', 'kg', 820, 'S01'], ['PCY', 'PC Yarn 30s', 'kg', 760, 'S01'], ['PY', 'Polyester Filament 75D', 'kg', 560, 'S01'], ['SZ', 'Sizing Chemicals (starch, PVA)', 'kg', 330, 'S02'], ['OIL', 'Loom Oil & Lubricants', 'ltr', 650, 'S03'], ['PKG', 'Roll Packing (poly, tape)', 'set', 40, 'S04']],
+    products: [
+      ['P1', 'Greige Lawn 60×60', 'meter', 'meters', 1, 4500, 0.18, 1, [3000, 6000], [2000, 15000]],
+      ['P2', 'Twill Drill 20×16', 'meter', 'meters', 1, 6000, 0.18, 1, [2500, 5000], [2000, 12000]],
+      ['P3', 'Poly-cotton Shirting', 'meter', 'meters', 1, 5000, 0.18, 1, [3000, 5500], [2000, 12000]],
+      ['P4', 'Polyester Georgette', 'meter', 'meters', 1, 4000, 0.2, 1, [3000, 6000], [2000, 12000]],
+    ],
+    recipes: { P1: { CY: 95, SZ: 8, OIL: 0.5, PKG: 10 }, P2: { CY: 230, SZ: 16, OIL: 0.8, PKG: 12 }, P3: { PCY: 110, PY: 20, SZ: 9, OIL: 0.5, PKG: 10 }, P4: { PY: 85, SZ: 4, OIL: 0.4, PKG: 10 } },
+    machines: [['Air-jet Looms – Shed A', 'Looms', 6000], ['Air-jet Looms – Shed B', 'Looms', 5000], ['Rapier Looms – Shed C', 'Looms', 4000], ['Sizing Machine', 'Sizing', 0]],
+    maint: ['Loom shedding cams adjusted', 'Compressor service (air-jet)', 'Sizing machine cylinder cleaning', 'Humidification plant service', 'Beam changeover to twill'],
+    suppliers: [['S01', 'Faisalabad Yarn Market Dealer', 'Cotton, PC & polyester yarn'], ['S02', 'Sizing Chemicals Co.', 'Starch, PVA'], ['S03', 'Industrial Lubricants', 'Oils'], ['S04', 'Packing Material Supply', 'Poly, tape']],
+    customers: [['Star Dyeing & Printing Mills', 'Processor'], ['Madina Cloth Market Traders', 'Wholesaler'], ['Indigo Export House', 'Export buyer'], ['Azam Cloth Market Dealer', 'Wholesaler'], ['Northline Buying House', 'Export buyer'], ['Govt. Uniform Tender', 'Government'], ['Ghulam Rasool Cloth House', 'Retail'], ['Walk-in Customer', 'Retail'], ['Sargodha Distribution Co.', 'Distributor']],
+    sites: ['Processing mill', 'Cloth market godown', 'Export consignment', 'Buyer warehouse', 'Head office'],
+    tickets: [['Damaged on delivery', 'Two rolls wet and stained in transit.'], ['Quality issue', 'Buyer found weft bars and missing picks in lot 12.'], ['Late delivery', 'Fabric reached processor a day late.'], ['Quantity short', 'Roll meters 300 m less than packing list.']],
+  },
+  soap: {
+    label: 'Soap & detergents', company: 'Safa Soap & Chemicals', holdLabel: 'Curing & QC', rejectLabel: 'Rejected',
+    materials: [['CAU', 'Caustic Soda', 'kg', 155, 'S01'], ['SAS', 'Soda Ash', 'kg', 110, 'S01'], ['LAB', 'LABSA (acid slurry)', 'kg', 420, 'S01'], ['SIL', 'Sodium Silicate', 'kg', 70, 'S01'], ['PFA', 'Palm Fatty Acid', 'kg', 330, 'S02'], ['PER', 'Perfume', 'kg', 4200, 'S03'], ['CLR', 'Colour & Optical Brightener', 'kg', 2500, 'S03'], ['WRP', 'Printed Wrappers', 'pcs', 1.8, 'S04'], ['POU', 'Detergent Pouches 1 kg', 'pcs', 9, 'S04'], ['CTN', 'Cartons', 'pcs', 48, 'S04']],
+    products: [
+      ['P1', 'Laundry Bar 250 g', 'carton', 'bars', 48, 900, 0.25, 3, [15000, 25000], [40, 250]],
+      ['P2', 'Detergent Powder 1 kg', 'carton', 'packs', 12, 1500, 0.25, 1, [4000, 7000], [30, 200]],
+      ['P3', 'Dishwash Bar 300 g', 'carton', 'bars', 36, 900, 0.28, 3, [10000, 16000], [30, 200]],
+      ['P4', 'Beauty Soap 120 g', 'carton', 'bars', 72, 800, 0.35, 3, [15000, 25000], [20, 120]],
+    ],
+    recipes: { P1: { PFA: 120, CAU: 22, SIL: 35, PER: 0.6, CLR: 0.3, WRP: 1000, CTN: 20.8 }, P2: { LAB: 150, SAS: 350, SIL: 120, CAU: 15, PER: 2, CLR: 1, POU: 1000, CTN: 83.3 }, P3: { PFA: 60, CAU: 12, SAS: 60, SIL: 60, PER: 0.6, WRP: 1000, CTN: 27.8 }, P4: { PFA: 90, CAU: 16, PER: 1.2, CLR: 0.4, WRP: 1000, CTN: 13.9 } },
+    machines: [['Plodder & Bar Cutter', 'Bar line', 25000], ['Stamping & Wrapping Machine', 'Wrapping', 25000], ['Detergent Mixer & Packing', 'Powder line', 7000], ['Saponification Kettle', 'Kettle', 0]],
+    maint: ['Plodder worm cleaned', 'Wrapping machine cutter sharpened', 'Kettle steam valve replaced', 'Detergent sieve replaced', 'Die change for beauty soap'],
+    suppliers: [['S01', 'Karachi Chemical Traders', 'Caustic, soda ash, LABSA, silicate'], ['S02', 'Palm Products Importers', 'Fatty acids'], ['S03', 'Fragrance House', 'Perfumes, colours'], ['S04', 'PackPro Packaging', 'Wrappers, pouches, cartons']], customers: CUST_FMCG,
+    tickets: [['Damaged on delivery', 'Cartons wet; soap bars softened.'], ['Quality issue', 'Laundry bar cracking – customer complaint.'], ['Late delivery', 'Distributor stock reached a day late.'], ['Quantity short', '3 cartons short against invoice.']],
+  },
+  furniture: {
+    label: 'Furniture & woodwork', company: 'Chiniot Wood Crafts', holdLabel: 'Polish drying & QC', rejectLabel: 'Rework',
+    materials: [['WD', 'Sheesham Wood', 'cft', 3200, 'S01'], ['KKR', 'Kikar Wood', 'cft', 1700, 'S01'], ['MDF', 'MDF Sheets 18 mm', 'sheet', 6500, 'S02'], ['LAM', 'Laminate Sheets', 'sheet', 2400, 'S02'], ['FOM', 'Foam', 'kg', 650, 'S03'], ['FBR', 'Upholstery Fabric', 'meter', 900, 'S03'], ['POL', 'Polish & Lacquer', 'ltr', 1100, 'S04'], ['HRD', 'Hardware Set (hinges, handles)', 'set', 650, 'S04'], ['GLU', 'Glue & Nails', 'kg', 600, 'S04']],
+    products: [
+      ['P1', 'Dining Table 6-seater', 'pcs', 'pcs', 1, 12000000, 0.35, 2, [4, 9], [1, 4]],
+      ['P2', 'Sofa Set 5-seater', 'set', 'sets', 1, 15000000, 0.35, 2, [3, 7], [1, 3]],
+      ['P3', 'Wardrobe 3-door (MDF)', 'pcs', 'pcs', 1, 8000000, 0.3, 2, [5, 10], [1, 5]],
+      ['P4', 'Double Bed with Side Tables', 'set', 'sets', 1, 14000000, 0.35, 2, [3, 7], [1, 3]],
+    ],
+    recipes: { P1: { WD: 9000, POL: 3000, GLU: 1500, HRD: 1000 }, P2: { KKR: 12000, FOM: 25000, FBR: 22000, GLU: 3000, HRD: 1000 }, P3: { MDF: 6000, LAM: 5000, HRD: 2000, GLU: 1000 }, P4: { WD: 12000, POL: 4000, HRD: 1000, GLU: 2000 } },
+    machines: [['Carpentry Section', 'Workshop', 10], ['Upholstery Section', 'Workshop', 8], ['CNC & Panel Section', 'Workshop', 10], ['Polish Booth', 'Finishing', 0]],
+    maint: ['Planer blades sharpened', 'Dust collector bag replaced', 'CNC spindle service', 'Spray gun & compressor service', 'Saw blade replaced'],
+    suppliers: [['S01', 'Chiniot Timber Market', 'Sheesham, kikar wood'], ['S02', 'Board & Laminate House', 'MDF, laminate'], ['S03', 'Foam & Fabric Traders', 'Foam, fabric'], ['S04', 'Hardware & Polish Store', 'Hardware, polish, glue']],
+    customers: [['Interiors by Sana', 'Interior designer'], ['Home Style Furniture Showroom', 'Dealer'], ['Hotel Grand (project)', 'Corporate'], ['TechPark Office Fit-out', 'Corporate'], ['Lahore Furniture Mall Dealer', 'Dealer'], ['Govt. College Supply', 'Government'], ['Ghulam Rasool', 'Retail'], ['Walk-in Customer', 'Retail'], ['Online Store – FurniHub', 'Retail chain']],
+    sites: ['Customer house – DHA', 'Hotel site', 'Showroom', 'Office project', 'College campus'],
+    tickets: [['Damaged on delivery', 'Table top scratched during delivery.'], ['Quality issue', 'Wardrobe door not aligned.'], ['Late delivery', 'Sofa set delivered 2 days late.'], ['Quantity short', 'One side table missing from bed set.']],
+  },
+  steel: {
+    label: 'Steel & metal products', company: 'Iron Craft Engineering', holdLabel: 'Paint curing & QC', rejectLabel: 'Rework',
+    materials: [['MSS', 'MS Sheet (gauge 20/22)', 'kg', 290, 'S01'], ['MSP', 'MS Pipe & Angle', 'kg', 280, 'S01'], ['ROD', 'Welding Rods', 'kg', 520, 'S02'], ['LCK', 'Locks & Hinges Set', 'set', 750, 'S02'], ['NUT', 'Nuts & Bolts', 'kg', 450, 'S02'], ['PNT', 'Powder Coat / Paint', 'kg', 1300, 'S03'], ['PRM', 'Primer & Thinner', 'ltr', 700, 'S03'], ['PKG', 'Packing (cardboard, poly)', 'set', 150, 'S04']],
+    products: [
+      ['P1', 'Steel Almirah 6 ft', 'pcs', 'pcs', 1, 3500000, 0.3, 1, [30, 60], [5, 30]],
+      ['P2', 'Steel Rack 5-shelf', 'pcs', 'pcs', 1, 1500000, 0.3, 1, [60, 120], [10, 60]],
+      ['P3', 'Main Gate 10×7 ft', 'pcs', 'pcs', 1, 15000000, 0.3, 1, [3, 8], [1, 3]],
+      ['P4', 'Office Chair Frame', 'pcs', 'pcs', 1, 600000, 0.3, 1, [100, 200], [20, 100]],
+    ],
+    recipes: { P1: { MSS: 55000, ROD: 400, PNT: 1500, PRM: 800, LCK: 1000, PKG: 1000 }, P2: { MSS: 22000, MSP: 8000, NUT: 500, PNT: 700, PKG: 1000 }, P3: { MSP: 140000, MSS: 30000, ROD: 1500, PRM: 4000, PNT: 3000, LCK: 1000 }, P4: { MSP: 6000, ROD: 150, PNT: 300, NUT: 200 } },
+    machines: [['Shearing & Bending Section', 'Fabrication', 100], ['Welding Bay', 'Fabrication', 100], ['Assembly & Packing', 'Assembly', 150], ['Powder Coating Plant', 'Coating', 0]],
+    maint: ['Shearing blade sharpened', 'Welding plant cables replaced', 'Powder booth filter changed', 'Curing oven burner service', 'Press brake die change'],
+    suppliers: [['S01', 'Lahore Steel Market (Badami Bagh)', 'Sheets, pipes, angles'], ['S02', 'Hardware & Welding Supplies', 'Rods, locks, nuts'], ['S03', 'Coatings & Paints Co.', 'Powder coat, primer'], ['S04', 'Packing Material Supply', 'Cardboard, poly']],
+    customers: [['Home Style Furniture Dealer', 'Dealer'], ['Warehouse Solutions Co.', 'Corporate'], ['Al-Noor Builders', 'Builder'], ['Office Furniture Assembler', 'Corporate'], ['Sargodha Distribution Co.', 'Distributor'], ['Govt. Schools Supply', 'Government'], ['Ghulam Rasool Store', 'Retail'], ['Walk-in Customer', 'Retail'], ['Online Store – HomeHub', 'Retail chain']],
+    tickets: [['Damaged on delivery', 'Almirah dented during transport.'], ['Quality issue', 'Paint peeling on two racks.'], ['Late delivery', 'Gate installation delayed by a day.'], ['Quantity short', 'Two chair frames short.']],
+  },
+  packaging: {
+    label: 'Corrugated packaging & cartons', company: 'BoxPro Packages', holdLabel: 'Drying & QC', rejectLabel: 'Rejected',
+    materials: [['KRF', 'Kraft Liner Paper', 'kg', 165, 'S01'], ['FLT', 'Fluting Medium', 'kg', 135, 'S01'], ['STR', 'Corn Starch (glue)', 'kg', 140, 'S02'], ['STP', 'Stitching Wire', 'kg', 450, 'S02'], ['INK', 'Flexo Inks', 'kg', 1300, 'S03'], ['BND', 'Strapping', 'kg', 420, 'S04']],
+    products: [
+      ['P1', '3-ply Carton (small)', '100 boxes', 'boxes', 100, 2500, 0.25, 1, [8000, 15000], [20, 150]],
+      ['P2', '5-ply Export Carton', '100 boxes', 'boxes', 100, 6000, 0.25, 1, [3000, 6000], [10, 80]],
+      ['P3', 'Printed Pizza Box', '100 boxes', 'boxes', 100, 3000, 0.3, 1, [6000, 10000], [10, 100]],
+      ['P4', 'Shoe Box (printed)', '100 boxes', 'boxes', 100, 3000, 0.28, 1, [6000, 10000], [10, 100]],
+    ],
+    recipes: { P1: { KRF: 180, FLT: 120, STR: 12, INK: 2, BND: 1 }, P2: { KRF: 520, FLT: 420, STR: 35, INK: 4, STP: 3, BND: 2 }, P3: { KRF: 220, FLT: 110, STR: 10, INK: 6 }, P4: { KRF: 250, FLT: 150, STR: 12, INK: 4 } },
+    machines: [['Corrugation Plant', 'Corrugator', 15000], ['Flexo Printer-Slotter', 'Printing', 12000], ['Die-cutting Machine', 'Die-cutting', 10000], ['Stitching & Bundling', 'Finishing', 0]],
+    maint: ['Corrugator roll cleaning', 'Flexo anilox roll cleaning', 'Die-cutter blade replaced', 'Boiler service', 'Printing plate change'],
+    suppliers: [['S01', 'Paper Mills Dealer', 'Kraft, fluting'], ['S02', 'Starch & Wire Traders', 'Starch, stitching wire'], ['S03', 'Flexo Ink House', 'Inks'], ['S04', 'Strapping Supplies', 'Strapping']],
+    customers: [['Crispy Bites Foods', 'Corporate'], ['Star Shoes Manufacturing', 'Corporate'], ['Pizza Point Chain', 'Retail chain'], ['Indigo Export House', 'Export buyer'], ['Sargodha Distribution Co.', 'Distributor'], ['Govt. Medical Store', 'Government'], ['Ghulam Rasool Store', 'Retail'], ['Walk-in Customer', 'Retail'], ['Aab-e-Pak Mineral Water', 'Corporate']],
+    tickets: [['Damaged on delivery', 'Bundles wet; boxes lost strength.'], ['Quality issue', 'Print colour lighter than approved proof.'], ['Late delivery', 'Cartons late – customer packing line stopped.'], ['Quantity short', '500 boxes short against challan.']],
+  },
+};
+/* final ordered list shown on the login screen */
+(function () {
+  const c = PRESETS.construction; c.label = 'Tuff tiles & pavers';
+  const order = [['tufftiles', c], ['blocks', MORE_PRESETS.blocks], ['food', PRESETS.food], ['beverages', MORE_PRESETS.beverages], ['edibleoil', MORE_PRESETS.edibleoil], ['flourmill', MORE_PRESETS.flourmill], ['plastics', PRESETS.plastics], ['garments', PRESETS.garments], ['textile', MORE_PRESETS.textile], ['paints', PRESETS.paints], ['soap', MORE_PRESETS.soap], ['furniture', MORE_PRESETS.furniture], ['steel', MORE_PRESETS.steel], ['packaging', MORE_PRESETS.packaging]];
+  for (const k of Object.keys(PRESETS)) delete PRESETS[k];
+  order.forEach(([k, v]) => PRESETS[k] = v);
+})();
+const PRESET_ALIASES = { construction: 'tufftiles' };
+const DEFAULT_TICKETS = [['Damaged on delivery', 'Some units damaged in transit.'], ['Quality issue', 'Customer reports quality not matching previous lot.'], ['Late delivery', 'Delivery reached a day late.'], ['Quantity short', 'Count at customer end short against invoice.']];
+const DEFAULT_MAINT = ['Preventive service & lubrication', 'Motor bearing replaced', 'Electrical panel check', 'Belt / chain replacement', 'Product changeover & cleaning'];
+const DEFAULT_SITES = ['Main warehouse', 'City depot', 'Branch outlet', 'Project site', 'Head office'];
+
 /* ---------- base master data ---------- */
 function roundRate(v) { return v < 50 ? Math.round(v * 2) / 2 : v < 500 ? Math.round(v) : v < 5000 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10; }
 function baseState(presetKey) {
+  presetKey = PRESET_ALIASES[presetKey] || presetKey;
   const P = PRESETS[presetKey] || PRESETS.food;
   const st = {
     seq: {},
     preset: PRESETS[presetKey] ? presetKey : 'food',
     settings: { company: P.company, address: 'Plot 14, Sargodha Road Industrial Area, Faisalabad', phone: '0300-1234567', ntn: '1234567-8', holdLabel: P.holdLabel, rejectLabel: P.rejectLabel, industry: P.label },
     accounts: [{ id: 'CASH', name: 'Cash in Hand' }, { id: 'MZN', name: 'Meezan Bank' }, { id: 'JZC', name: 'JazzCash' }],
-    materials: P.materials.map(m => ({ id: m[0], name: m[1], unit: m[2], stock: 0, reorder: m[4], avg: m[3], base: m[3], open: m[5], buy: m[6], sup: m[7] })),
-    products: P.products.map(p => ({ id: p[0], name: p[1], unit: p[2], su: p[3], pcsPerUnit: p[4], labour: p[5], markup: p[6], holdDays: p[7], batch: p[8], order: p[9], open: p[10], minStock: p[11], rate: 0, curing: 0, ready: 0, avgCost: 0 })),
+    materials: P.materials.map(m => ({ id: m[0], name: m[1], unit: m[2], stock: 0, reorder: 0, avg: m[3], base: m[3], open: 0, buy: 0, sup: m[m.length - 1] })),
+    products: P.products.map(p => ({ id: p[0], name: p[1], unit: p[2], su: p[3], pcsPerUnit: p[4], labour: p[5], markup: p[6], holdDays: p[7], batch: p[8], order: p[9], open: 0, minStock: 0, rate: 0, curing: 0, ready: 0, avgCost: 0 })),
     recipes: JSON.parse(JSON.stringify(P.recipes)),
     machines: P.machines.map((m, i) => ({ id: 'M' + (i + 1), name: m[0], type: m[1], capacity: m[2], status: 'Running', lastService: '' })),
     vehicles: ['Loader Truck LES-4521', 'Mazda FDA-2231', 'Suzuki Pickup FSD-887', 'Customer own vehicle'],
@@ -467,7 +626,7 @@ function load() { try { const t = localStorage.getItem(LS_KEY); if (t) { S = JSO
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function seed(presetKey) {
   S = baseState(presetKey || (S && S.preset) || 'food');
-  const P = PRESETS[S.preset];
+  const P = Object.assign({ maint: DEFAULT_MAINT, sites: DEFAULT_SITES, tickets: DEFAULT_TICKETS }, PRESETS[S.preset]);
   const R = mulberry32(42 + Object.keys(PRESETS).indexOf(S.preset));
   const ri = (a, b) => Math.floor(a + R() * (b - a + 1));
   const pick = arr => arr[Math.floor(R() * arr.length)];
@@ -480,8 +639,12 @@ function seed(presetKey) {
   txn(d0, 'CASH', 'in', Math.max(850000, Math.round(dailyVal * 0.6 / 1e5) * 1e5), 'Opening balance', 'Opening cash');
   txn(d0, 'MZN', 'in', Math.max(6500000, Math.round(dailyVal * 12 / 1e5) * 1e5), 'Opening balance', 'Opening bank balance');
   txn(d0, 'JZC', 'in', 60000, 'Opening balance', 'Opening wallet');
-  S.materials.forEach(m => m.stock = m.open);
-  S.products.forEach(p => { p.avgCost = r2(stdCost(p)); p.ready = p.open; p.rate = roundRate(p.avgCost * p.pcsPerUnit * (1 + p.markup)); });
+  // auto-size stock levels from expected daily production
+  const wts = S.products.map((p, i) => i < 2 ? 2 : 1); const wsum = wts.reduce((a, b) => a + b, 0);
+  const nice = v => { if (v <= 0) return 0; const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 1)); return Math.ceil(v / p) * p; };
+  S.products.forEach((p, i) => { p.daily = (p.batch[0] + p.batch[1]) / 2 * 2.4 * wts[i] / wsum; p.open = nice(p.daily * 3); p.minStock = nice(p.daily); });
+  S.materials.forEach(m => { const u = S.products.reduce((a, p) => a + p.daily * ((S.recipes[p.id] || {})[m.id] || 0) / 1000, 0); m.reorder = nice(u * 3); m.buy = nice(u * 6); m.open = nice(u * 9); m.stock = m.open; });
+  S.products.forEach(p => { p.avgCost = r2(stdCost(p)); p.ready = p.open; delete p.daily; });
   S.customers[0].opening = 185000; S.customers[3].opening = 64000; S.customers[5].opening = 420000;
   S.suppliers[0].opening = 310000; S.suppliers[2].opening = 95000;
 
@@ -501,15 +664,15 @@ function seed(presetKey) {
     S.materials.forEach(m => {
       if (m.stock < m.reorder * 1.3 && R() < 0.85) {
         const rate = r2(m.base * (0.97 + R() * 0.07)); const amt = m.buy * rate;
-        addPurchase({ date: d, supplierId: m.sup, matId: m.id, qty: m.buy, rate, paid: R() < 0.5 ? Math.round(amt * pick([0.5, 1, 0.3]) / 1000) * 1000 : 0, acct: pick(['MZN', 'MZN', 'CASH']) });
+        addPurchase({ date: d, supplierId: m.sup, matId: m.id, qty: m.buy, rate, paid: R() < 0.5 ? Math.round(amt * pick([0.5, 1, 0.3]) / 1000) * 1000 : 0, acct: amt > 300000 ? 'MZN' : pick(['MZN', 'MZN', 'CASH']) });
       }
     });
 
     const nb = isFri ? 1 : ri(2, 3);
     for (let k = 0; k < nb; k++) {
       const pid = plan[pi++ % plan.length]; const p = prod(pid);
-      const qty = Math.round(ri(p.batch[0], p.batch[1]) / 10) * 10;
-      const broken = Math.round(qty * (0.006 + R() * 0.025));
+      const qty = p.batch[0] >= 100 ? Math.round(ri(p.batch[0], p.batch[1]) / 10) * 10 : ri(p.batch[0], p.batch[1]);
+      const broken = qty < 50 ? (R() < 0.15 ? 1 : 0) : Math.round(qty * (0.006 + R() * 0.025));
       const team = pieceTeam.filter(() => R() > 0.25); if (team.length < 2) team.push('E04', 'E05');
       addBatch({ date: d, productId: pid, machineId: prodMachines[k % prodMachines.length], shift: k === 2 ? 'Night' : 'Day', qty, broken, workers: [...new Set(team)] });
     }
@@ -545,7 +708,7 @@ function seed(presetKey) {
     S.customers.filter(x => x.type !== 'Retail').forEach(c => { if (R() < 0.22) { const bal = customerBalance(c.id); if (bal > 20000) addReceipt({ date: d, customerId: c.id, amount: Math.round(bal * pick([0.4, 0.5, 0.6, 1]) / 1000) * 1000, acct: pick(['MZN', 'MZN', 'CASH']), note: pick(['Cheque', 'Online transfer', 'Cash']) }); } });
     S.suppliers.forEach(s => { if (R() < 0.3) { const bal = supplierBalance(s.id); if (bal > 50000) paySupplier({ date: d, supplierId: s.id, amount: Math.round(bal * pick([0.6, 0.7, 0.8]) / 1000) * 1000, acct: 'MZN', note: 'Online transfer' }); } });
     if (dow === 6 && acctBalance('CASH') > 1500000) addTransfer({ date: d, from: 'CASH', to: 'MZN', amount: Math.round((acctBalance('CASH') - 800000) / 1e4) * 1e4, desc: 'Weekly cash deposit to bank' });
-    if (acctBalance('CASH') < 400000) addTransfer({ date: d, from: 'MZN', to: 'CASH', amount: 800000, desc: 'Cash withdrawn from bank' });
+    if (acctBalance('CASH') < 400000) addTransfer({ date: d, from: 'MZN', to: 'CASH', amount: Math.round((1000000 - acctBalance('CASH')) / 1e4) * 1e4, desc: 'Cash withdrawn from bank' });
     addExpense({ date: d, cat: 'Diesel & fuel', amount: ri(4, 9) * 1000, acct: 'CASH', desc: 'Generator / vehicle diesel' });
     if (R() < 0.35) addExpense({ date: d, cat: 'Staff mess & tea', amount: ri(15, 30) * 100, acct: 'CASH', desc: 'Tea & lunch for staff' });
     if (d.endsWith('-05')) addExpense({ date: d, cat: 'Electricity (FESCO)', amount: ri(330, 410) * 1000, acct: 'MZN', desc: 'FESCO industrial bill' });

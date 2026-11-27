@@ -27,6 +27,6 @@ services:
       - key: ADMIN_NAME
         value: Factory Admin
       - key: DEFAULT_PRESET
-        value: food
+        value: tufftiles
       - key: SHOW_DEMO_LOGIN
         value: "true"

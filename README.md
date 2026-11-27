@@ -2,27 +2,25 @@
 
 Manufacturing ERP that works for any factory, built by **PokitBio** (pokitbio.com).
 
-It ships with 5 **industry demo presets**. Each has its own sample materials, products, recipes, machines, suppliers and customers, plus 6 weeks of transactions:
+It includes **14 industry demos**. Each one is a complete sample factory with its own materials, products, recipes, machines, suppliers, customers and 6 weeks of transactions.
 
-| Preset key | Industry | Hold stage before sale |
-|---|---|---|
-| `food` (default) | Food – biscuits & snacks | QC & metal check |
-| `plastics` | Plastic products – injection moulding | QC inspection |
-| `garments` | Garments – stitching & export unit | Finishing & QC |
-| `paints` | Paints & chemicals | Lab testing |
-| `construction` | Concrete products – tuff tiles, pavers, kerbs | Curing |
+Tuff tiles & pavers · Concrete blocks & bricks · Food (biscuits & snacks) · Mineral water & beverages · Edible oil & ghee · Flour mill · Plastic products · Garments · Textile weaving · Paints & chemicals · Soap & detergents · Furniture & woodwork · Steel & metal products · Corrugated packaging
 
-The super admin can switch presets under Settings → Industry demo preset. You can also set `DEFAULT_PRESET` in Render to choose the one loaded on first start.
+**How the demo works:** the visitor picks their industry on the login screen, and can switch later from the top bar. **Every industry stores its data separately** (table `industry_state`), so a food prospect and a tiles prospect never see each other's entries. An industry's sample data is created the first time someone opens it.
+
+**For a real client:** set `INDUSTRY_LOCK` to one key (e.g. `tufftiles`, `food`, `steel`). The picker and switcher disappear, and the client works in that one industry only.
+
+Industry keys: `tufftiles, blocks, food, beverages, edibleoil, flourmill, plastics, garments, textile, paints, soap, furniture, steel, packaging`
 
 **Modules:** production batches with recipes (BOM) and automatic material deduction, a QC / hold stage (curing, lab testing, inspection), machines and maintenance, finished goods and raw material stock, purchases, stock adjustments, quotations, sales invoices, dispatch and delivery, customers and statements, customer care tickets, cash and bank, receivables aging, suppliers and payables, expenses, and HR (employees, attendance, leave, advances, payroll with piece-rate wages, payslips). Reports include P&L, production, sales, stock valuation and material usage.
 
 ## Stack
 - Node.js + Express (`server.js`)
-- Neon Postgres. All data is stored in table `app_state` as one JSONB document with version-checked saves, so two users can't overwrite each other's changes.
+- Neon Postgres. Each industry is one JSONB document in `industry_state`, saved with version checks so two users can't overwrite each other. Data from the older single-document table `app_state` is copied across automatically and never deleted.
 - Automatic backups go to `app_state_backup` (the last 30 are kept). Settings → Download backup exports JSON.
 - Front end: plain HTML/JS in `public/`, no build step.
 
-Sample data is loaded **only when the database is empty**. Restarts and redeploys never delete data. Only the super admin can use "Reset demo data", and a backup is taken first.
+Sample data is loaded **only when the database is empty**. Restarts and redeploys never delete data. Only the super admin can reset an industry back to sample data, and a backup is taken first. Other industries are not affected.
 
 ## Logins
 | Role | Username env | Password env |

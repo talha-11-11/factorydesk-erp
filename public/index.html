@@ -97,11 +97,12 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
 .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 15px}
 .stage{border:1px solid var(--line);border-radius:9px;padding:11px;background:#fcfbfa}
 .stage .n{font-size:20px;font-weight:700}.stage .l{font-size:12px;color:var(--ink2)}
+.indgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.indcard{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;cursor:pointer;font:13px Inter,sans-serif;color:var(--ink)}.indcard:hover{border-color:#cfcac6}.indcard.on{border-color:var(--acc);background:var(--acc2)}.indcard b{display:block}.indcard small{color:var(--muted)}
 .demo-note{background:var(--acc2);border:1px solid #fbd5bf;color:#7c2d12;padding:9px 13px;border-radius:9px;font-size:12.5px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
 @media (max-width:900px){
  .side{position:fixed;left:-240px;z-index:40;transition:left .2s}.side.open{left:0}
  .burger{display:block}.grid2,.grid3{grid-template-columns:1fr}.content{padding:14px}.fg{grid-template-columns:1fr}.search{width:100%}.pipeline{grid-template-columns:1fr 1fr}
- .top .dt{display:none}
+ .top .dt{display:none}#indBtn .muted{display:none}#sync{display:none}
 }
 </style>
 </head>
@@ -113,7 +114,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
       <button class="burger" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1917" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <span class="co" id="coName"></span>
       <span class="dt" id="topDate"></span>
-      <span class="small" id="sync" style="color:var(--muted)"></span><span class="small" id="userBox"></span><button class="btn s" onclick="go('settings')">Settings</button>
+      <button class="btn s" id="indBtn" style="display:none" onclick="industryPicker()"></button><span class="small" id="sync" style="color:var(--muted)"></span><span class="small" id="userBox"></span><button class="btn s" onclick="go('settings')">Settings</button>
     </div>
     <div class="content" id="view"><div class="empty">Loading…</div></div>
   </div>

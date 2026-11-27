@@ -710,8 +710,8 @@ VIEWS.reports = () => {
 /* ---------- Settings ---------- */
 VIEWS.settings = () => page('Settings', 'Company details, industry and data', '',
   card('Company', '<form class="pad" onsubmit="event.preventDefault();Object.assign(S.settings,readForm(this));refresh();toast(\'Settings saved\')">' + fields([{ k: 'company', l: 'Company name', v: S.settings.company }, { k: 'phone', l: 'Phone', v: S.settings.phone }, { k: 'address', l: 'Address', v: S.settings.address, full: 1 }, { k: 'ntn', l: 'NTN', v: S.settings.ntn }, { k: 'industry', l: 'Industry (shown in sidebar)', v: S.settings.industry }, { k: 'holdLabel', l: 'Name of hold stage before sale', v: S.settings.holdLabel, ph: 'e.g. QC hold, Curing, Lab testing' }, { k: 'rejectLabel', l: 'Name for rejected output', v: S.settings.rejectLabel, ph: 'e.g. Rejected, Broken, Off-spec' }]) + '<div style="margin-top:12px"><button class="btn p">Save</button></div></form>') +
-  (ME && ME.role === 'superadmin' ? card('Industry demo preset <span class="tag warn">Super admin</span>', '<div class="pad"><p class="small">Load a ready-made sample factory to demo the ERP to a different kind of manufacturer. This <b>replaces all current data</b> (a backup is saved in the database first).</p><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="inp" id="presetSel">' + Object.entries(PRESETS).map(([k, p]) => '<option value="' + k + '"' + (S.preset === k ? ' selected' : '') + '>' + esc(p.label) + '</option>').join('') + '</select>' + btn('Load preset', "resetDemo(document.getElementById('presetSel').value)", 'p') + '</div></div>') : '') +
-  card('Data & backup', '<div class="pad"><p>All data is saved on the server (Neon Postgres) and shared by every login. Automatic backups are kept in the database.</p><a class="btn" href="/api/export">Download backup (JSON)</a> ' + (ME && ME.role === 'superadmin' ? btn('Reset sample data', 'resetDemo()', 'd') : '') + '</div>') +
+  (ME && !ME.locked ? card('Industry', '<div class="pad"><p>Current sample factory: <b>' + esc(S.settings.industry) + '</b>. Each industry keeps its own separate data.</p>' + btn('Change industry', 'industryPicker()', 'p') + '</div>') : '') +
+  card('Data & backup', '<div class="pad"><p>All data is saved on the server (Neon Postgres) and shared by every login using this industry. Automatic backups are kept in the database.</p><a class="btn" href="/api/export">Download backup (JSON)</a> ' + (ME && ME.role === 'superadmin' ? btn('Reset this industry to sample data', 'resetDemo()', 'd') : '') + '</div>') +
   card('About', '<div class="pad small">FactoryDesk ERP – built by <b>PokitBio</b> (pokitbio.com · talha@pokitbio.com · WhatsApp 0339-6886174). Hosted on Render with a Neon Postgres database.</div>'));
 
 function productForm() {
@@ -729,7 +729,7 @@ function productForm() {
 }
 
 /* ---------- server sync (Neon via API) ---------- */
-let VERSION = 0, ME = null, SAVING = false, DIRTY = false;
+let VERSION = 0, ME = null, SAVING = false, DIRTY = false, CUR_IND = null;
 async function api(url, opt = {}) {
   const r = await fetch(url, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opt });
   if (r.status === 401) { location.href = '/login'; throw new Error('login'); }
@@ -740,8 +740,8 @@ function save() { DIRTY = true; if (!SAVING) flush(); }
 async function flush() {
   if (!DIRTY) return; SAVING = true; DIRTY = false; setSync('Saving…');
   try {
-    const r = await api('/api/state', { method: 'PUT', body: JSON.stringify({ version: VERSION, data: S }) });
-    if (r.status === 409) { await reloadState(); toast('Someone else updated the data – reloaded. Please repeat your last entry.'); DIRTY = false; }
+    const r = await api('/api/state', { method: 'PUT', body: JSON.stringify({ version: VERSION, data: S, industry: CUR_IND }) });
+    if (r.status === 409) { await reloadState(); toast('Data was changed elsewhere (another user or another tab) – reloaded. Please repeat your last entry.'); DIRTY = false; }
     else if (!r.ok) { DIRTY = true; setSync('Not saved – retrying', 1); setTimeout(flush, 4000); SAVING = false; return; }
     else { VERSION = (await r.json()).version; setSync('Saved'); }
   } catch (e) { DIRTY = true; setSync('Offline – retrying', 1); setTimeout(flush, 5000); SAVING = false; return; }
@@ -749,15 +749,32 @@ async function flush() {
 }
 function setSync(t, bad) { const el = document.getElementById('sync'); if (el) { el.textContent = t; el.style.color = bad ? 'var(--bad)' : 'var(--muted)'; } }
 async function reloadState() {
-  const r = await api('/api/state'); const j = await r.json(); S = j.data; VERSION = j.version;
+  const r = await api('/api/state'); const j = await r.json(); S = j.data; VERSION = j.version; CUR_IND = j.industry; showIndustry();
   if (!MODAL) render(); else renderNav();
 }
-async function resetDemo(preset) {
+async function resetDemo() {
   if (!ME || ME.role !== 'superadmin') { toast('Only the PokitBio super admin can reset data'); return; }
-  openModal(preset ? 'Load ' + esc(PRESETS[preset].label) + '?' : 'Reset sample data?', '<p>This replaces ALL current data with fresh sample data. A backup of the current data is kept in the database.</p>', () => {
-    api('/api/reset', { method: 'POST', body: JSON.stringify({ preset: preset || S.preset }) }).then(r => r.json()).then(j => { if (j.error) return toast(j.error); reloadState().then(() => { toast('Sample data loaded'); go('dashboard'); }); });
+  openModal('Reset sample data?', '<p>This replaces ALL data of <b>' + esc(S.settings.industry) + '</b> with fresh sample data. A backup is kept in the database. Other industries are not affected.</p>', () => {
+    api('/api/reset', { method: 'POST' }).then(r => r.json()).then(j => { if (j.error) return toast(j.error); reloadState().then(() => { toast('Sample data reset'); go('dashboard'); }); });
     return { msg: 'Resetting…' };
-  }, { saveLbl: 'Reset everything' });
+  }, { saveLbl: 'Reset this industry' });
+}
+function showIndustry() {
+  const el = document.getElementById('indBtn'); if (!el) return;
+  if (!ME || ME.locked) { el.style.display = 'none'; return; }
+  el.style.display = ''; el.innerHTML = '<span class="muted">Industry:</span> <b>' + esc(S.settings.industry) + '</b> ▾';
+}
+function industryPicker() {
+  if (!ME || ME.locked) return;
+  openModal('Choose your industry', '<p class="small muted" style="margin-top:0">Each industry is a separate sample factory with its own products, materials, machines, customers and data.</p><div class="indgrid">' +
+    ME.industries.map(i => '<button type="button" class="indcard' + (i.key === CUR_IND ? ' on' : '') + '" onclick="switchIndustry(\'' + i.key + '\')"><b>' + esc(i.label) + '</b><small>' + esc(i.company) + '</small></button>').join('') + '</div>', null, { wide: 1, noFocus: 1 });
+}
+async function switchIndustry(k) {
+  if (DIRTY || SAVING) await flush();
+  const r = await api('/api/industry', { method: 'POST', body: JSON.stringify({ industry: k }) }); const j = await r.json();
+  if (j.error) return toast(j.error);
+  closeModal(); document.getElementById('view').innerHTML = '<div class="empty">Loading sample factory…</div>';
+  await reloadState(); if (location.hash !== '#dashboard') location.hash = 'dashboard'; else render(); toast('Switched to ' + S.settings.industry);
 }
 setInterval(async () => {
   if (SAVING || DIRTY || MODAL || document.hidden) return;
@@ -768,6 +785,7 @@ setInterval(async () => {
   try {
     ME = await (await api('/api/me')).json();
     const u = document.getElementById('userBox'); if (u) u.innerHTML = esc(ME.name) + ' · <a href="/logout">Log out</a>';
+    if (location.search.includes('pick=1') && !ME.locked) industryPicker();
     await reloadState();
   } catch (e) { if (e.message !== 'login') document.getElementById('view').innerHTML = '<div class="empty">Could not reach the server. Please refresh.</div>'; }
 })();
